@@ -21,46 +21,111 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&display=swap">
 <style>
-:root { --bg: #f2ede3; --card: #fffaf0; --ink: #1f2a2e; --muted: #66706f; --line: #e0d7c6; --acc: #1d6b70; --warm: #e07a3f; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #121a1c; --card: #1a2427; --ink: #e8efee; --muted: #9fb0ae; --line: #2a383b; --acc: #5fc2c7; --warm: #f29a62; color-scheme: dark; } }
+:root { --bg: #f2ede3; --card: #fffaf0; --ink: #1f2a2e; --muted: #5d6766; --line: #e0d7c6; --acc: #1d6b70; --on: #fff; --warm: #d9662a; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121a1c; --card: #1a2427; --ink: #e8efee; --muted: #9fb0ae; --line: #2f4044; --acc: #5fc2c7; --on: #10211f; --warm: #f29a62; color-scheme: dark; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Meiryo", sans-serif; font-weight: 500; line-height: 1.7; }
-.wrap { max-width: 640px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-left)) 48px max(16px, env(safe-area-inset-right)); }
-header { display: flex; gap: 14px; align-items: center; }
-header img { width: 84px; height: 84px; border-radius: 18px; flex: none; }
-h1 { font-weight: 900; font-size: 30px; margin: 0; letter-spacing: .02em; }
-.lead { color: var(--muted); margin: 2px 0 0; font-size: 14px; }
-.how { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin: 18px 0; font-size: 14px; }
-.how b { color: var(--acc); }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Meiryo", sans-serif; font-weight: 500; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+.wrap { max-width: 640px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+header { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+header img { width: 52px; height: 52px; border-radius: 13px; flex: none; }
+h1 { font-weight: 900; font-size: 24px; line-height: 1.2; margin: 0; }
+h2 { font-weight: 900; font-size: 17px; margin: 28px 0 8px; }
+.lead { color: var(--muted); margin: 0; font-size: 13px; }
+
+.player { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+.player .title { font-weight: 900; font-size: 19px; line-height: 1.4; }
+.player .now { color: var(--warm); font-weight: 900; font-size: 14px; min-height: 1.6em; }
+/* ラジオの目盛り：大きい線が話題の変わり目、橙の針がいまの位置 */
+.dial { position: relative; height: 46px; margin-top: 8px; }
+.dial .scale { position: absolute; left: 0; right: 0; top: 20px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.dial .fill { height: 100%; width: 0; background: var(--acc); }
+.dial .tick { position: absolute; top: 11px; width: 2px; height: 26px; margin-left: -1px; background: var(--muted); }
+.dial .needle { position: absolute; top: 4px; width: 4px; height: 40px; margin-left: -2px; border-radius: 2px; background: var(--warm); }
+.dial input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dial:focus-within { outline: 3px solid var(--warm); outline-offset: 2px; border-radius: 8px; }
+.time { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.keys { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 14px; }
+.keys button { min-width: 56px; height: 56px; border-radius: 28px; display: grid; place-items: center; color: var(--acc); }
+.keys svg { width: 28px; height: 28px; fill: currentColor; }
+.keys .jump { font-weight: 900; font-size: 15px; line-height: 1.15; }
+.keys .jump small { display: block; font-size: 11px; }
+.keys #play { width: 72px; height: 72px; border-radius: 36px; background: var(--acc); color: var(--on); }
+.keys #play svg { width: 34px; height: 34px; }
+.row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.row > span { flex: none; width: 3.2em; font-size: 13px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.chips button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--on); font-weight: 900; }
+.chips button:disabled { opacity: .4; cursor: default; }
+.msg { margin: 10px 0 0; font-size: 14px; color: var(--warm); }
+
+ol.ch { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+ol.ch button { width: 100%; min-height: 46px; display: grid; grid-template-columns: 3.6em 1fr; align-items: center; text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+ol.ch li:last-child button { border-bottom: 0; }
+ol.ch .t { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+ol.ch [aria-current] { color: var(--warm); font-weight: 900; }
+ol.ch .off { opacity: .45; }
+
+.eps { list-style: none; margin: 0; padding: 0; }
+.eps button { width: 100%; text-align: left; padding: 12px 4px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 0 12px; }
+.eps .d { font-weight: 900; }
+.eps .st { color: var(--muted); font-size: 13px; align-self: center; font-variant-numeric: tabular-nums; }
+.eps .s { grid-column: 1 / -1; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.eps [aria-current] .d { color: var(--warm); }
+details { font-size: 14px; margin-top: 12px; }
+summary { cursor: pointer; color: var(--acc); font-weight: 900; padding: 8px 0; }
+details ul { margin: 4px 0; padding-left: 1.3em; }
+a { color: var(--acc); overflow-wrap: anywhere; }
 .url { display: flex; gap: 8px; margin-top: 8px; }
-.url input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-.url button { font: inherit; font-weight: 900; border: 0; border-radius: 10px; padding: 8px 14px; background: var(--acc); color: #fff; }
-.ep { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-top: 12px; }
-.ep .d { font-weight: 900; }
-.ep audio { width: 100%; margin-top: 8px; }
-details summary { cursor: pointer; color: var(--acc); font-size: 14px; margin-top: 6px; }
-details { font-size: 14px; }
-.muted { color: var(--muted); }
+.url input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.url button { font-weight: 900; border-radius: 10px; padding: 8px 14px; background: var(--acc); color: var(--on); }
 footer { margin-top: 28px; font-size: 12px; color: var(--muted); }
+@media (max-width: 360px) { .keys { gap: 2px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><img src="cover.png" alt=""><div><h1>幸FM</h1><p class="lead">通学のおともに、毎朝10分。<br>2人の幸が、今日のことを話します。</p></div></header>
-  <div class="how">
-    <b>Podcast アプリで聴く（おすすめ）</b>：画面を消しても、電波がなくても聴けます。<br>
-    iPhone の「Podcast」→「ライブラリ」→ 右上の「…」→「番組をURLで追加」に、下のURLを入れてください。
+  <header><img src="cover.png" alt=""><div><h1>幸FM</h1><p class="lead">2人の幸が、今日のことを話します。</p></div></header>
+
+  <main>
+  <section class="player" aria-label="プレイヤー">
+    <div class="title" id="title">まだ放送はありません</div>
+    <div class="now" id="now"></div>
+    <div class="dial" id="dial"><div class="scale"><div class="fill" id="fill"></div></div><div id="ticks"></div><div class="needle" id="needle"></div>
+      <input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="再生位置"></div>
+    <div class="time"><span id="cur">0:00</span><span id="left"></span></div>
+    <div class="keys">
+      <button type="button" id="prev" aria-label="前の話題"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5zM20 5v14L9 12z"/></svg></button>
+      <button type="button" id="back" class="jump" aria-label="15秒もどる"><span>−15<small>秒</small></span></button>
+      <button type="button" id="play" aria-label="再生"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M7 4v16l13-8z"/></svg></button>
+      <button type="button" id="fwd" class="jump" aria-label="30秒とばす"><span>+30<small>秒</small></span></button>
+      <button type="button" id="next" aria-label="次の話題"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 5H19v14h-2.500zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="row"><span>速さ</span><div class="chips" id="rates" role="group" aria-label="速さ"></div></div>
+    <div class="row"><span>聞く所</span><div class="chips" id="filters" role="group" aria-label="聞く所"></div></div>
+    <div class="row"><span>次の回</span><div class="chips"><button type="button" id="auto" aria-pressed="false">終わったら1つ前の回へ</button></div></div>
+    <p class="msg" id="msg" role="status" hidden></p>
+    <ol class="ch" id="ch"></ol>
+    <details id="src"><summary>元の記事とクレジット</summary><div id="srcBody"></div></details>
+  </section>
+
+  <h2>放送した回</h2>
+  <ul class="eps" id="eps"></ul>
+
+  <details>
+    <summary>Podcast アプリで聴く</summary>
+    電波がないところでも聴けます。iPhone の「Podcast」→「ライブラリ」→ 右上の「…」→「番組をURLで追加」に、下のURLを入れてください。
     <div class="url"><input id="feed" value="{{FEED}}" readonly aria-label="番組のURL"><button type="button" id="copy">コピー</button></div>
-  </div>
-  {{EPISODES}}
-  <footer>幸FM ・ 毎朝6時台に新しい回が出ます。ニュースは見出しをもとに幸が話しています。くわしくは元の記事を見てください。</footer>
+  </details>
+  </main>
+  <footer>ニュースは見出しをもとに幸が話しています。くわしくは元の記事を見てください。聞いた位置と設定は、この端末の中だけに残ります。</footer>
 </div>
-<script>
-document.getElementById('copy').onclick = async () => {
-  const i = document.getElementById('feed');
-  try { await navigator.clipboard.writeText(i.value); document.getElementById('copy').textContent = 'コピーしました'; } catch (e) { i.select(); }
-};
-</script>
+<audio id="a" preload="none"></audio>
+<script type="application/json" id="data">{{DATA}}</script>
+<script src="player.js?v={{VER}}"></script>
 <!-- pwa -->
 <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 <!-- /pwa -->

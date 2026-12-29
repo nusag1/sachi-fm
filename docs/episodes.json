@@ -1,5 +1,54 @@
 [
  {
+  "date": "2026-12-29",
+  "title": "12月29日（火）の幸FM",
+  "summary": "エーアイで社員を減らす企業が3割、ヨーカ堂の中国事業売却、ドル1強論の死角、キューバをめぐる動き、文科相の辞任。基本情報はクリティカルパスとランサムウェア。",
+  "chapters": [
+   "オープニングと天気",
+   "ニュース：エーアイと社員の数",
+   "ニュース：ヨーカ堂の中国事業売却",
+   "ニュース：ドルの強さと米国の金利",
+   "ニュース：米国とキューバ",
+   "ニュース：文科相の辞任",
+   "基本情報の2問：クリティカルパスとランサムウェア",
+   "ことばの小部屋：選択と集中",
+   "今日のインプット"
+  ],
+  "sources": [
+   {
+    "title": "主要企業3割がAIで｢社員減らす」、経営改革へ活用広がる 日経調査",
+    "url": "https://www.nikkei.com/article/DGXZQOUC2443J0U6A221C2000000/"
+   },
+   {
+    "title": "ヨーカ堂が中国事業売却、株式9割を現地企業に 日本に集中",
+    "url": "https://www.nikkei.com/article/DGXZQOGM290AC0Z21C26A2000000/"
+   },
+   {
+    "title": "「ドル1強」論に死角 米景気に減速サイン、タカ派色薄らぐFOMC",
+    "url": "https://www.nikkei.com/article/DGXZQOUB284890Y6A221C2000000/"
+   },
+   {
+    "title": "ながら日経 12月29日（火）トランプ米大統領「キューバを攻撃」、関芳弘文科相が辞任「政治とカネ」問題で引責",
+    "url": "https://podcasts.apple.com/jp/podcast/id1627014612"
+   }
+  ],
+  "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-12-29.mp3",
+  "bytes": 9058923,
+  "seconds": 1132,
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   63.8,
+   224.2,
+   379.1,
+   557.3,
+   691.3,
+   808.9,
+   983.9,
+   1069.5
+  ]
+ },
+ {
   "date": "2026-12-04",
   "title": "12月4日（金）の幸FM",
   "summary": "ルネサスによるシャープ亀山第2工場の買収、キオクシアの2兆円配当、アンソロピックの上場来高値、建設のエーアイ活用要件、株主提案のハードル。基本情報は射影とデジタル署名。",
@@ -35,7 +84,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-12-04.mp3",
   "bytes": 9035209,
   "seconds": 1129,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   73.0,
+   225.5,
+   372.0,
+   505.7,
+   625.2,
+   751.7,
+   919.4,
+   1035.9
+  ]
  },
  {
   "date": "2026-12-01",
@@ -72,7 +132,17 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-12-01.mp3",
   "bytes": 8737204,
   "seconds": 1092,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   61.3,
+   237.4,
+   402.6,
+   567.0,
+   742.8,
+   925.6,
+   1019.7
+  ]
  },
  {
   "date": "2026-11-30",
@@ -110,7 +180,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-30.mp3",
   "bytes": 8773150,
   "seconds": 1097,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   59.5,
+   221.4,
+   332.2,
+   442.6,
+   571.0,
+   715.5,
+   936.2,
+   1029.8
+  ]
  },
  {
   "date": "2026-11-29",
@@ -128,7 +209,15 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-29.mp3",
   "bytes": 8483944,
   "seconds": 1060,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   70.6,
+   224.9,
+   375.2,
+   562.8,
+   903.6
+  ]
  },
  {
   "date": "2026-11-28",
@@ -165,7 +254,17 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-28.mp3",
   "bytes": 8691021,
   "seconds": 1086,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   55.4,
+   225.2,
+   396.8,
+   569.5,
+   733.9,
+   919.8,
+   1015.5
+  ]
  },
  {
   "date": "2026-11-27",
@@ -203,7 +302,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-27.mp3",
   "bytes": 8532614,
   "seconds": 1066,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   56.7,
+   200.8,
+   339.4,
+   466.5,
+   583.9,
+   719.9,
+   897.1,
+   993.3
+  ]
  },
  {
   "date": "2026-11-26",
@@ -241,7 +351,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-26.mp3",
   "bytes": 9663821,
   "seconds": 1208,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   57.2,
+   210.3,
+   374.5,
+   499.1,
+   659.0,
+   784.0,
+   984.5,
+   1124.1
+  ]
  },
  {
   "date": "2026-11-25",
@@ -279,7 +400,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-25.mp3",
   "bytes": 9595276,
   "seconds": 1199,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   65.4,
+   217.1,
+   365.8,
+   519.3,
+   671.4,
+   801.8,
+   979.9,
+   1114.0
+  ]
  },
  {
   "date": "2026-11-24",
@@ -317,7 +449,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-24.mp3",
   "bytes": 8831455,
   "seconds": 1104,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   68.4,
+   217.2,
+   356.2,
+   500.3,
+   608.4,
+   741.8,
+   910.1,
+   1021.6
+  ]
  },
  {
   "date": "2026-11-18",
@@ -355,7 +498,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-18.mp3",
   "bytes": 8543690,
   "seconds": 1068,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   79.5,
+   237.9,
+   356.7,
+   488.5,
+   598.1,
+   693.0,
+   871.1,
+   972.1
+  ]
  },
  {
   "date": "2026-11-17",
@@ -393,7 +547,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-17.mp3",
   "bytes": 8896448,
   "seconds": 1112,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   70.2,
+   223.5,
+   352.1,
+   501.7,
+   643.1,
+   751.5,
+   922.5,
+   1017.9
+  ]
  },
  {
   "date": "2026-11-16",
@@ -430,7 +595,17 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-16.mp3",
   "bytes": 9014312,
   "seconds": 1127,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   62.9,
+   269.9,
+   456.6,
+   615.3,
+   758.2,
+   946.7,
+   1038.6
+  ]
  },
  {
   "date": "2026-11-15",
@@ -453,7 +628,15 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-15.mp3",
   "bytes": 8870765,
   "seconds": 1109,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   82.7,
+   256.5,
+   409.0,
+   551.9,
+   865.8
+  ]
  },
  {
   "date": "2026-11-14",
@@ -495,7 +678,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-14.mp3",
   "bytes": 8881401,
   "seconds": 1110,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   63.8,
+   219.0,
+   366.9,
+   498.9,
+   624.4,
+   743.5,
+   918.0,
+   1022.3
+  ]
  },
  {
   "date": "2026-11-13",
@@ -541,7 +735,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-13.mp3",
   "bytes": 8996340,
   "seconds": 1124,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   70.0,
+   226.1,
+   361.2,
+   494.2,
+   622.8,
+   731.0,
+   942.5,
+   1036.2
+  ]
  },
  {
   "date": "2026-11-12",
@@ -583,7 +788,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-12.mp3",
   "bytes": 8508373,
   "seconds": 1063,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   61.4,
+   211.7,
+   351.1,
+   475.0,
+   580.6,
+   707.0,
+   910.6,
+   986.0
+  ]
  },
  {
   "date": "2026-11-11",
@@ -621,7 +837,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-11-11.mp3",
   "bytes": 7801813,
   "seconds": 975,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   46.8,
+   189.7,
+   329.0,
+   439.8,
+   549.4,
+   658.5,
+   839.9,
+   910.3
+  ]
  },
  {
   "date": "2026-10-31",
@@ -671,7 +898,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-10-31.mp3",
   "bytes": 8885163,
   "seconds": 1111,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   67.7,
+   225.1,
+   383.1,
+   518.6,
+   657.1,
+   786.3,
+   950.9,
+   1035.2
+  ]
  },
  {
   "date": "2026-10-30",
@@ -717,7 +955,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-10-30.mp3",
   "bytes": 8784435,
   "seconds": 1098,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   76.3,
+   221.5,
+   351.8,
+   468.5,
+   583.8,
+   699.8,
+   899.8,
+   993.6
+  ]
  },
  {
   "date": "2026-10-27",
@@ -755,7 +1004,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-10-27.mp3",
   "bytes": 8451321,
   "seconds": 1056,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   74.0,
+   223.9,
+   356.6,
+   469.3,
+   581.9,
+   696.5,
+   875.3,
+   974.7
+  ]
  },
  {
   "date": "2026-10-25",
@@ -800,7 +1060,13 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-10-25.mp3",
   "bytes": 9391960,
   "seconds": 1174,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   81.2,
+   635.2,
+   957.1
+  ]
  },
  {
   "date": "2026-10-24",
@@ -838,7 +1104,18 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-10-24.mp3",
   "bytes": 9127788,
   "seconds": 1141,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   66.5,
+   221.2,
+   364.3,
+   526.4,
+   660.8,
+   788.5,
+   976.0,
+   1065.9
+  ]
  },
  {
   "date": "2026-10-22",
@@ -869,6 +1146,14 @@
   "url": "https://nusag1.github.io/sachi-fm/audio/sachi-fm-2026-10-22.mp3",
   "bytes": 3863174,
   "seconds": 483,
-  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり"
+  "credit": "声：VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり",
+  "starts": [
+   0,
+   44.9,
+   159.2,
+   237.6,
+   319.4,
+   425.0
+  ]
  }
 ]
