@@ -7,7 +7,7 @@
 - docs/episodes.json に足して、docs/feed.xml（Podcast アプリ用）と docs/index.html（ブラウザで聴くページ）を作り直し、push する
 - feed は itunes:block で Apple の検索には出さない（URL を知っている人だけ）
 """
-import json, sys, subprocess, datetime, html, shutil
+import json, sys, subprocess, datetime, hashlib, html, shutil
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -67,18 +67,16 @@ def feed(eps):
 
 
 def page(eps):
-    rows = []
-    for e in eps[:KEEP]:
-        rows.append(f"""<article class="ep">
-  <div class="d">{html.escape(e['title'])}</div>
-  <audio controls preload="none" src="{html.escape(e['url'])}"></audio>
-  <details><summary>この回の内容</summary>{notes_html(e)}</details>
-</article>""")
+    keys = ('date', 'title', 'summary', 'chapters', 'starts', 'sources', 'url', 'seconds', 'credit')
+    data = json.dumps([{k: e[k] for k in keys if k in e} for e in eps[:KEEP]], ensure_ascii=False).replace('<', '\\u003c')
+    ver = hashlib.sha1((DOCS / 'player.js').read_bytes()).hexdigest()[:8]
     tpl = (DOCS / 'template.html').read_text(encoding='utf-8')
-    return tpl.replace('{{EPISODES}}', '\n'.join(rows) or '<p class="muted">まだ放送はありません。</p>').replace('{{FEED}}', SITE + 'feed.xml')
+    return tpl.replace('{{FEED}}', SITE + 'feed.xml').replace('{{VER}}', ver).replace('{{DATA}}', data)
 
 
 def main():
+    if sys.argv[1:] == ['--page']:  # プレイヤーを直したとき：index.html だけ作り直す（push はしない）
+        (DOCS / 'index.html').write_text(page(json.loads((DOCS / 'episodes.json').read_text(encoding='utf-8'))), encoding='utf-8'); return
     if len(sys.argv) < 4: sys.exit(__doc__)
     script = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
     mp3 = Path(sys.argv[2]); secs = int(sys.argv[3])
@@ -97,6 +95,8 @@ def main():
     eps = [e for e in eps if e['date'] != date]
     eps.insert(0, {'date': date, 'title': script['title'], 'summary': script['summary'], 'chapters': script.get('chapters', []), 'sources': script.get('sources', []),
                    'url': url, 'bytes': mp3.stat().st_size, 'seconds': secs, 'credit': credit})
+    starts_p = mp3.with_suffix('.starts.json')  # make_episode.py が MP3 と一緒に出す（話題ごとの頭出しの時刻）
+    if starts_p.exists(): eps[0]['starts'] = json.loads(starts_p.read_text(encoding='utf-8'))
     eps.sort(key=lambda e: e['date'], reverse=True)
     eps_p.write_text(json.dumps(eps, ensure_ascii=False, indent=1), encoding='utf-8')
     (DOCS / 'feed.xml').write_text(feed(eps), encoding='utf-8')

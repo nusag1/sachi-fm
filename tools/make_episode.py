@@ -89,7 +89,9 @@ def build(script, out_dir):
     date = script['date']
     pcm = bytearray(chime('open') + silence(0.3))
     lines = script['lines']
+    starts = []  # 話題ごとの頭出しの時刻（秒）。ch の印がある行の始まり
     for i, ln in enumerate(lines):
+        if ln.get('ch'): starts.append(round(len(pcm) / 2 / RATE, 1) if starts else 0)
         if ln.get('pause'):
             pcm += silence(float(ln['pause'])); continue
         v = VOICES[ln['s']]
@@ -102,11 +104,18 @@ def build(script, out_dir):
     with wave.open(str(wav_p), 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(bytes(pcm))
     mp3_p = out_dir / f'sachi-fm-{date}.mp3'
-    credit = '、'.join(sorted({'VOICEVOX:' + VOICES[l['s']]['name'] for l in lines if 's' in l}))
-    subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', str(wav_p), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '1', '-b:a', '64k',
-                    '-metadata', f"title={script['title']}", '-metadata', 'artist=幸FM', '-metadata', 'album=幸FM', '-metadata', f'comment={credit}', str(mp3_p)], check=True)
-    wav_p.unlink()  # 中間ファイル（この中で作ったもの）
     secs = len(pcm) / 2 / RATE
+    # MP3 の中にもチャプターを入れる（対応している Podcast アプリで頭出しができる）
+    meta_p = out_dir / f'sachi-fm-{date}.ffmeta'
+    esc = lambda t: re.sub(r'([=;#\\\n])', r'\\\1', t)
+    ends = starts[1:] + [secs]
+    meta_p.write_text(';FFMETADATA1\n' + ''.join(f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(a * 1000)}\nEND={int(b * 1000)}\ntitle={esc(c)}\n'
+                      for a, b, c in zip(starts, ends, script['chapters'])), encoding='utf-8', newline='\n')
+    credit = '、'.join(sorted({'VOICEVOX:' + VOICES[l['s']]['name'] for l in lines if 's' in l}))
+    subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', str(wav_p), '-i', str(meta_p), '-map', '0:a', '-map_metadata', '1', '-map_chapters', '1', '-id3v2_version', '3', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '1', '-b:a', '64k',
+                    '-metadata', f"title={script['title']}", '-metadata', 'artist=幸FM', '-metadata', 'album=幸FM', '-metadata', f'comment={credit}', str(mp3_p)], check=True)
+    wav_p.unlink(); meta_p.unlink()  # 中間ファイル（この中で作ったもの）
+    (out_dir / f'sachi-fm-{date}.starts.json').write_text(json.dumps(starts), encoding='utf-8')  # publish.py が読む
     return {'mp3': str(mp3_p), 'seconds': round(secs), 'bytes': mp3_p.stat().st_size, 'credit': credit}
 
 
@@ -115,6 +124,9 @@ def main():
     script = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
     bad = [l for l in script['lines'] if not l.get('pause') and l.get('s') not in VOICES]
     if bad: sys.exit(f'知らない話し手：{bad[0]}')
+    marks = sum(1 for l in script['lines'] if l.get('ch'))
+    if marks != len(script.get('chapters', [])) or not script['lines'][0].get('ch'):
+        sys.exit(f"話題の始まりの印（ch）が {marks} 個、chapters が {len(script.get('chapters', []))} 個です。各話題の最初の行（1行目も）に \"ch\": true を付けてください")
     p = start_engine()
     try:
         r = build(script, sys.argv[2])
